@@ -19,7 +19,7 @@
 5. Load `Nebula.sln` inside Visual Studio
 6. Add NuGet to Visual Studio package sources.
    - In the toolbar open Tools -> Options, then find NuGet Package Manager -> Package Sources
-   - Create a new source with name NuGet and url https://api.nuget.org/v3/index.json
+   - Create a new source with name NuGet and url <https://api.nuget.org/v3/index.json>
 7. If your game installation is not at the default location `C:\Program Files (x86)\Steam\steamapps\common\Dyson Sphere Program` a `DevEnv.targets` file should have been generated at the root of your copy of the Nebula repo. You can change the path to your game installation location.
 8. Build entire solution to generate binaries.
    - Nebula uses Visual Studio build events to automatically copy the mod binaries to the `BepInEx\Plugins\Nebula` folder.
@@ -55,6 +55,4 @@ If you would like to keep the instances' settings separate then Sandboxie might 
 
 ## Recommended Tools
 
-I highly recommend you to use the very useful plugin [RuntimeUnityEditor](https://github.com/ManlyMarco/RuntimeUnityEditor/releases). Once installed, you only need to press `F12` while in-game to open it and you will be able to inspect any Unity GameObjects, Components and it has a runtime console to run some code at runtime.
-
-You just need to download and unzip its content and put it in the `BepInEx\Plugins\RuntimeUnityEditor` folder next to where the Nebula plugin is.
+I highly recommend you to use the very useful plugin [UnityExplorer](https://github.com/sinai-dev/UnityExplorer/). Once installed, you only need to press `F7` while in-game to toggle it and you will be able to inspect any Unity GameObjects, Components and it has a runtime console to run some code at runtime.

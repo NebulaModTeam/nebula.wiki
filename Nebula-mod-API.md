@@ -1,5 +1,7 @@
 # Nebula mod API
+
 ## Setting up
+
 1. Get the most up-to-date version of Dyson Sphere Program from Steam.
 2. Install [BepInEx](https://github.com/BepInEx/BepInEx/releases) inside the Dyson Sphere Program Steam installation folder.
    - Download `BepInEx_x64_<version>.zip`
@@ -13,15 +15,19 @@ If you use the new SDK format for your csproj you can simply add
 `<PackageReference Include="DysonSphereProgram.Modding.NebulaMultiplayerModApi" Version="1.*" IncludeAssets="compile" />`  
 to a PropertyGroup within your project's .csproj file.
 
-## Releasing plugin with nebula support.
+## Releasing plugin with nebula support
+
 1. Don't add NebulaAPI dll to your Thunderstore archive.
-2. Add `"nebula-NebulaMultiplayerModApi-1.0.0",` line to your dependencies in `manifest.json`
-3. Don't forget to mention in your README in manual installation guide that NebulaAPI plugin is required.
+2. Add `"nebula-NebulaMultiplayerModApi-1.2.0",` line to your dependencies in `manifest.json`
+3. Don't forget to mention in your README in manual installation guide that the NebulaAPI plugin is required.
 4. Don't forget to mention in your README that your mod is compatible with Nebula Multiplayer Mod
 
 ## Example usage
+
 ### Mod plugin class
+
 Implement `IMultiplayerMod` interface:
+
 ```cs
 [BepInPlugin(GUID, NAME, VERSION)]
 [BepInDependency(NebulaModAPI.API_GUID)]
@@ -48,7 +54,9 @@ public class YourMod : BaseUnityPlugin, IMultiplayerMod {
     }
 }
 ```
-If you need to sync mod settings on joining to server implement `IMultiplayerModWithSettings` instead of `IMultiplayerMod`. You only need to do this if your mod changes behavior drastically depending on config. 
+
+If you need to sync mod settings on joining to server implement `IMultiplayerModWithSettings` instead of `IMultiplayerMod`. You only need to do this if your mod changes behavior drastically depending on config.
+
 ```cs
 [BepInPlugin(GUID, NAME, VERSION)]
 [BepInDependency(NebulaModAPI.API_GUID)]
@@ -85,8 +93,11 @@ public class YourMod : BaseUnityPlugin, IMultiplayerModWithSettings {
     }
 }
 ```
+
 ### Creating packets
+
 Create a class and follow this example:
+
 ```cs
 public class YourCustomPacket
 {
@@ -95,7 +106,7 @@ public class YourCustomPacket
 
     // Save any primitive type here
     public int customValue { get; set; }
-	
+ 
     // If you have data structures that are not primitives use Binary Reader and Writer provided by NebulaModAPI class and save data into bytearray
     public byte[] data { get; set; }
     
@@ -106,9 +117,9 @@ public class YourCustomPacket
     {
         this.planetId = planetId;
         this.customValue = customValue;
-		
-	// Using Binary Writer
-	using IWriterProvider p = NebulaModAPI.GetBinaryWriter();
+  
+ // Using Binary Writer
+ using IWriterProvider p = NebulaModAPI.GetBinaryWriter();
         // Write to p.BinaryWriter here
         data = p.CloseAndGetBytes();
     }
@@ -121,16 +132,19 @@ public class YourCustomPacketProcessor : BasePacketProcessor<YourCustomPacket>
     {
         PlanetData planet = GameMain.galaxy.PlanetById(packet.planetId);
         // Handle received packets here. If you need more examples check NebulaNetwork/PacketProcessors subfolder
-		
-	// Using Binary Reader
-	using IReaderProvider p = NebulaModAPI.GetBinaryReader(packet.data);
+  
+ // Using Binary Reader
+ using IReaderProvider p = NebulaModAPI.GetBinaryReader(packet.data);
             
         // Read from p.BinaryReader here
     }
 }
 ```
+
 ### Access to some Nebula classes
+
 You can access some classes from Nebula by using NebulaModAPI class getters. For more look at source code of Nebula API
+
 ```cs
 // To know if the player is currently in a multiplayer game
 NebulaModAPI.IsMultiplayerActive
@@ -143,7 +157,9 @@ NebulaModAPI.MultiplayerSession.LocalPlayer
 ```
 
 ### Sending packets
+
 When sending packets you need to know on which side (client or server) your code is running. To do that you can use LocalPlayer class in your code. Also note that packet processors already have a `IsHost` and `IsClient` property.
+
 ```cs
 ILocalPlayer localPlayer = NebulaModAPI.MultiplayerSession.LocalPlayer;
 INetworkProvider network = NebulaModAPI.MultiplayerSession.Network;
@@ -156,7 +172,9 @@ network.SendPacketToStar(new YourCustomPacket(planetId, yourData), GameMain.gala
 ```
 
 ### Sync custom Factory Data
+
 If your mod adds custom data that exists for each planet or star you can listen to events in NebulaModAPI and send packets accordingly:
+
 ```cs
 // This is request packet, clients will send it when they need to load a planet
 public class CustomFactoryLoadRequest
@@ -183,7 +201,7 @@ public class CustomFactoryLoadRequestProcessor : BasePacketProcessor<CustomFacto
         using IWriterProvider p = NebulaModAPI.GetBinaryWriter();
         
         // Write to p.BinaryWriter here
-		
+  
         conn.SendPacket(new CustomFactoryData(packet.planetID, p.CloseAndGetBytes()));
     }
 }
@@ -211,8 +229,8 @@ public class CustomFactorDataProcessor : BasePacketProcessor<CustomFactoryData>
     {
         if (IsHost) return;
 
-	// We need to wait due to how Nebula works
-	// Note that for star packets you can process the packet here
+ // We need to wait due to how Nebula works
+ // Note that for star packets you can process the packet here
         pendingData.Add(packet.planetId, packet.binaryData);
     }
 
@@ -226,7 +244,7 @@ public class CustomFactorDataProcessor : BasePacketProcessor<CustomFactoryData>
         using IReaderProvider p = NebulaModAPI.GetBinaryReader(bytes);
         PlanetFactory factory = GameMain.galaxy.PlanetById(planetId).factory;
         
-	// Read from p.BinaryReader here
+ // Read from p.BinaryReader here
     }
 }
 

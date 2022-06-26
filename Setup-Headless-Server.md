@@ -18,6 +18,10 @@ If you're using the mod manager, you can go to Settings -> Debugging -> Set laun
 For example, `-batchmode -nographics -server -load save1`  
 The config file can be found in Config editor -> find BepInEx\config\nebula.cfg
 
+**If you are using the mod manager and you wish to load the server from the command line, go to Settings -> Set launch parameters and copy the arguments from the Modded: section and include them in the arguments below.**
+
+![image](https://user-images.githubusercontent.com/844685/175805190-65b8d0e5-1273-4621-8041-0860fad79ea6.png)
+
 ## Command Line
 
 The dedicated server can be started from the command line with:  

@@ -46,7 +46,8 @@ The config file is `BepInEx\config\nebula.cfg`
 | Config Options | Default | Details |
 |----------------|---------|---------|
 |`AutoPauseEnabled`|`true`| Auto pause the game when there are no connected players. |
-|`EnableRemoteSaveAccess`|`false`| Let clients load/save the game on server. Only enable this when all clients are trusted users.|
+|`RemoteAccessEnabled`|`false`| Let authenticated clients access remote server commands |
+|`RemoteAccessPassword `|| If provided, this will set a password used for clients to authenticate for access to remote server commands |
 |`ServerPassword`|| If provided, this will set a password for the hosted server. |
 
 ## Chat commands

@@ -52,9 +52,10 @@ The config file is `BepInEx\config\nebula.cfg`
 
 ## Chat commands
 
-When the server has `EnableRemoteSaveAccess` enabled, clients can use following commands:  
+When the server has `RemoteAccessEnabled` set to true, clients can use following commands:  
 | Command | Example | Details |
 |----------------|---------|---------|
+|`/server login [RemoteAccessPassword]`|`/server login hunter2`| Enables access to the following commands   |
 |`/server list [saveNum]`|`/server list 5`| Show the recent [saveNum] savefiles by time and savename on the server.   |
 |`/server save [saveName]`|`/server save save1`| Save current game as [saveName]. If saveName is not specified, it will save to `_lastexit_`. |
 |`/server load <saveName>`|`/server load save1`| Load game from `saveName`. Current game will be saved to `_lastexit_` before restart. |

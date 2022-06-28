@@ -22,6 +22,10 @@ The config file can be found in Config editor -> find BepInEx\config\nebula.cfg
 
 ![image](https://user-images.githubusercontent.com/844685/175805190-65b8d0e5-1273-4621-8041-0860fad79ea6.png)
 
+### BepInEx Console
+
+By default, the BepInEx package on Thunderstore comes with the console window disabled. This means that when you run Nebula in headless server mode you will have no indication of the status of the server other than the fact that DSPGame.exe will appear in Task Manager. It is recommended to enable the BepInEx console either by accessing the BepInEx config from the Mod Manager's config editor or by opening `BepInEx/config/BepInEx.cfg` and changing `Enabled = false` under the `Logging.Console` section to `Enabled = true`
+
 ## Command Line
 
 The dedicated server can be started from the command line with:  

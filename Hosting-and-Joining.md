@@ -14,6 +14,8 @@ Go to Multiplayer -> Join Game, then enter the IP address of Host. If the port i
 
 You can accept an invitation from the Host, or send the Host a request to join the game. See [discord rich presence](https://discord.com/rich-presence) for more info.
 
+**In order to send invites the host must go to Discord's User Settings -> Activity Status and make sure `Display current activity as a status message.` is turned on.**
+
 ![send invite to clients](https://user-images.githubusercontent.com/50672801/167411418-8b1ddf8b-2be6-4048-a0f4-a0843085cdb0.jpg)
 ![send join request to host](https://user-images.githubusercontent.com/50672801/167413949-c0544d56-d80e-478a-a0cc-9d486c4b29c0.jpg)
 

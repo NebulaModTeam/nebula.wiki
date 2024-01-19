@@ -2,71 +2,83 @@
 
 ## Setting up
 
-1. Get the most up-to-date version of Dyson Sphere Program from Steam.
-2. Install [BepInEx](https://github.com/BepInEx/BepInEx/releases) inside the Dyson Sphere Program Steam installation folder.
-   - Download `BepInEx_x64_<version>.zip`
-   - Unzip the content to `C:\Program Files (x86)\Steam\steamapps\common\Dyson Sphere Program\BepInEx`
-   - Run the game once to activate BepInEx (new subfolders should appears in the BepInEx folder)
-3. Download latest Nebula and API packages from Thunderstore.
-4. Add a `nebula-NebulaMultiplayerMod` and `nebula-NebulaMultiplayerModApi` folders inside the `BepInEx\Plugins` folder
-5. Install both plugins into created folders.
-6. Add a reference to the [nuget.org package DysonSphereProgram.Modding.NebulaMultiplayerModApi](https://www.nuget.org/packages/DysonSphereProgram.Modding.NebulaMultiplayerModApi) to your project.  
+Add a reference to the [nuget.org package DysonSphereProgram.Modding.NebulaMultiplayerModApi](https://www.nuget.org/packages/DysonSphereProgram.Modding.NebulaMultiplayerModApi) to your project.  
 If you use the new SDK format for your csproj you can simply add  
-`<PackageReference Include="DysonSphereProgram.Modding.NebulaMultiplayerModApi" Version="1.*" IncludeAssets="compile" />`  
+`<PackageReference Include="DysonSphereProgram.Modding.NebulaMultiplayerModApi" Version="*.*" IncludeAssets="compile" />`  
 to a PropertyGroup within your project's .csproj file.
 
-## Releasing plugin with nebula support
+## Releasing plugin on Thunderstore
 
-1. Don't add NebulaAPI dll to your Thunderstore archive.
-2. Add `"nebula-NebulaMultiplayerModApi-1.2.0",` line to your dependencies in `manifest.json`
-3. Don't forget to mention in your README in manual installation guide that the NebulaAPI plugin is required.
-4. Don't forget to mention in your README that your mod is compatible with Nebula Multiplayer Mod
+- Don't add NebulaAPI dll to your Thunderstore archive.
+- Add `Nebula Compatible` tag to inform user that this mod is compatible with multiplayer mod.  
 
-## Example usage
+Although not recommended, but if you're using NebulaAPI as a hard dependency:
+- Add `"nebula-NebulaMultiplayerModApi-2.0.0",` line to your dependencies in `manifest.json`
+- Mention in your README in the manual installation guide that the NebulaAPI plugin is required.
 
-### Mod plugin class
+## Plugin settings
 
-Implement `IMultiplayerMod` interface:
+If you want to make NebulaAPI as a soft dependency, you need to encapsulate all calls and reference to NebulaAPI inside a warper class, and only access it if NebulaAPI.dll is present. For example:
 
 ```cs
 [BepInPlugin(GUID, NAME, VERSION)]
-[BepInDependency(NebulaModAPI.API_GUID)]
-public class YourMod : BaseUnityPlugin, IMultiplayerMod {
-
+// When a plugin use NebulaAPI as dependency, Nebula will make sure both host and client have the same plugin version
+[BepInDependency("dsp.nebula-multiplayer-api", BepInDependency.DependencyFlags.SoftDependency)] 
+public class YourMod : BaseUnityPlugin
+{
     public const string GUID = "your.plugin.guid";
-    public const string NAME = "Example Name";
+    public const string NAME = "YourMod";
     public const string VERSION = "1.0.0";
-
-    public string Version => VERSION;
-
-    public bool CheckVersion(string hostVersion, string clientVersion)
-    {
-        // You can do more complex version checking here
-        return hostVersion.Equals(clientVersion);
-    }
 
     void Awake()
     {
-
         //...
+		
+        // Only call when the multiplayer main mod is present
+        if (BepInEx.Bootstrap.Chainloader.PluginInfos.ContainsKey("dsp.nebula-multiplayer"))
+            NebulaWarper.OnAwake();
+    }
+}
 
+public class NebulaWarper
+{
+    public static bool IsMultiplayerActive; // Let main plugin use this for flow control
+    public static bool IsClient;
+    
+    public static void OnAwake()
+    {
+	// The register and hooking have to be done before the multiplayer game starts
         NebulaModAPI.RegisterPackets(Assembly.GetExecutingAssembly());
+        NebulaModAPI.OnMultiplayerGameStarted += OnMultiplayerGameStarted;
+        NebulaModAPI.OnMultiplayerGameEnded += OnMultiplayerGameEnded;
+    }
+    
+    public static void OnMultiplayerGameStarted()
+    {
+        IsMultiplayerActive = NebulaModAPI.IsMultiplayerActive;
+        IsClient = IsMultiplayerActive && NebulaModAPI.MultiplayerSession.LocalPlayer.IsClient;
+    }
+
+    public static void OnMultiplayerGameEnded()
+    {
+        IsMultiplayerActive = false;
+        IsClient = false;
     }
 }
 ```
 
-If you need to sync mod settings on joining to server implement `IMultiplayerModWithSettings` instead of `IMultiplayerMod`. You only need to do this if your mod changes behavior drastically depending on config.
+You can also make warper as an extra plugin to let Chainloader decide. If you need to sync mod settings on joining the server, implement `IMultiplayerModWithSettings` instead of `IMultiplayerMod`. You only need to do this if your mod changes behavior drastically depending on the config.
 
 ```cs
 [BepInPlugin(GUID, NAME, VERSION)]
 [BepInDependency(NebulaModAPI.API_GUID)]
-public class YourMod : BaseUnityPlugin, IMultiplayerModWithSettings {
-
-    public const string GUID = "your.plugin.guid";
-    public const string NAME = "Example Name";
+public class YourModNebulaCompat : BaseUnityPlugin, IMultiplayerModWithSettings 
+{
+    public const string GUID = "your.nc.plugin.guid";
+    public const string NAME = "YourMod Nebula Compat";
     public const string VERSION = "1.0.0";
 
-    public string Version => VERSION;
+    public string Version => YourMod.VERSION;
 
     public bool CheckVersion(string hostVersion, string clientVersion)
     {
@@ -76,9 +88,7 @@ public class YourMod : BaseUnityPlugin, IMultiplayerModWithSettings {
 
     void Awake()
     {
-
         //...
-
         NebulaModAPI.RegisterPackets(Assembly.GetExecutingAssembly());
     }
 
@@ -93,6 +103,44 @@ public class YourMod : BaseUnityPlugin, IMultiplayerModWithSettings {
     }
 }
 ```
+
+## API Structure
+
+### NeulaModAPI
+You can access some classes from Nebula by using NebulaModAPI class getters.  
+The following are some frequently used ones.  
+```cs
+// To know if the player is currently in a multiplayer game
+NebulaModAPI.IsMultiplayerActive
+
+// To know if current session is server or client
+NebulaModAPI.MultiplayerSession.IsServer
+NebulaModAPI.MultiplayerSession.IsClient
+
+// All the information relative to the current local player
+NebulaModAPI.MultiplayerSession.LocalPlayer
+NebulaModAPI.MultiplayerSession.LocalPlayer.Id //playerId
+NebulaModAPI.MultiplayerSession.LocalPlayer.Data.Username //playerUsername
+
+// To send a packet to the server / clients
+NebulaModAPI.MultiplayerSession.Network.SendPacket()
+// Broadcast the packet to players that are in the same star system
+NebulaModAPI.MultiplayerSession.Network.SendPacketToLocalStar()
+```
+There are some event hooks too. For more look at the source code of NeulaModAPI.cs.   
+Common: `OnMultiplayerGameStarted`, `OnMultiplayerGameEnded`  
+Client: `OnStarLoadRequest`, `OnDysonSphereLoadFinished`, `OnPlanetLoadRequest`, `OnPlanetLoadFinished`  
+Server: `OnPlayerJoinedGame`, `OnPlayerLeftGame`  
+
+### INetworkProvider
+This provides some methods to send packets.  
+Common: `SendPacket`, `SendPacketToLocalStar`, `SendPacketToLocalPlanet`  
+Server: `SendToMatching`, `SendPacketToStar`, `SendPacketToPlanet`, `SendPacketExclude`, `SendPacketToStarExclude`
+
+### IPlayerData
+This records some player mecha data that is only accessible on the server.  
+
+## Networking
 
 ### Creating packets
 
@@ -118,8 +166,8 @@ public class YourCustomPacket
         this.planetId = planetId;
         this.customValue = customValue;
   
- // Using Binary Writer
- using IWriterProvider p = NebulaModAPI.GetBinaryWriter();
+        // Using Binary Writer
+        using IWriterProvider p = NebulaModAPI.GetBinaryWriter();
         // Write to p.BinaryWriter here
         data = p.CloseAndGetBytes();
     }
@@ -133,43 +181,35 @@ public class YourCustomPacketProcessor : BasePacketProcessor<YourCustomPacket>
         PlanetData planet = GameMain.galaxy.PlanetById(packet.planetId);
         // Handle received packets here. If you need more examples check NebulaNetwork/PacketProcessors subfolder
   
- // Using Binary Reader
- using IReaderProvider p = NebulaModAPI.GetBinaryReader(packet.data);
+        // Using Binary Reader
+        using IReaderProvider p = NebulaModAPI.GetBinaryReader(packet.data);
             
         // Read from p.BinaryReader here
     }
 }
 ```
 
-### Access to some Nebula classes
-
-You can access some classes from Nebula by using NebulaModAPI class getters. For more look at source code of Nebula API
-
-```cs
-// To know if the player is currently in a multiplayer game
-NebulaModAPI.IsMultiplayerActive
-
-// To send a packet to the server / clients
-NebulaModAPI.MultiplayerSession.Network.SendPacket()
-
-// All the information relative to the current local player
-NebulaModAPI.MultiplayerSession.LocalPlayer
-```
-
 ### Sending packets
 
-When sending packets you need to know on which side (client or server) your code is running. To do that you can use LocalPlayer class in your code. Also note that packet processors already have a `IsHost` and `IsClient` property.
+When sending packets you need to know on which side (client or server) your code is running. To do that you can use LocalPlayer class in your code. Note that packet processors already have `IsHost` and `IsClient` properties.
 
 ```cs
 ILocalPlayer localPlayer = NebulaModAPI.MultiplayerSession.LocalPlayer;
 INetworkProvider network = NebulaModAPI.MultiplayerSession.Network;
 
-// Send packet to host (If running on client)
-network.SendPacket(new YourCustomPacket(planetId, yourData));
-
-// Send packet to all players within one star system
-network.SendPacketToStar(new YourCustomPacket(planetId, yourData), GameMain.galaxy.PlanetById(planetId).star.id);
+if (localPlayer.IsClient)
+{
+    // Send packet to host (If running on client)
+    network.SendPacket(new YourCustomPacket(planetId, yourData));
+}
+else
+{
+    // Send packet to all players within one star system
+    network.SendPacketToStar(new YourCustomPacket(planetId, yourData), GameMain.galaxy.PlanetById(planetId).star.id);
+}
 ```
+
+## Example
 
 ### Sync custom Factory Data
 
@@ -200,8 +240,7 @@ public class CustomFactoryLoadRequestProcessor : BasePacketProcessor<CustomFacto
 
         using IWriterProvider p = NebulaModAPI.GetBinaryWriter();
         
-        // Write to p.BinaryWriter here
-  
+        // Write to p.BinaryWriter here  
         conn.SendPacket(new CustomFactoryData(packet.planetID, p.CloseAndGetBytes()));
     }
 }
@@ -229,8 +268,8 @@ public class CustomFactorDataProcessor : BasePacketProcessor<CustomFactoryData>
     {
         if (IsHost) return;
 
- // We need to wait due to how Nebula works
- // Note that for star packets you can process the packet here
+        // We need to wait until the factory is fully load on client
+        // Note that for star packets you can process the packet here
         pendingData.Add(packet.planetId, packet.binaryData);
     }
 
@@ -242,18 +281,15 @@ public class CustomFactorDataProcessor : BasePacketProcessor<CustomFactoryData>
         pendingData.Remove(planetId);
         
         using IReaderProvider p = NebulaModAPI.GetBinaryReader(bytes);
-        PlanetFactory factory = GameMain.galaxy.PlanetById(planetId).factory;
-        
- // Read from p.BinaryReader here
+        PlanetFactory factory = GameMain.galaxy.PlanetById(planetId).factory;        
+        // Read from p.BinaryReader here
     }
 }
 
 // In your Plugin Awake call
-
 NebulaModAPI.OnPlanetLoadRequest += planetId =>
 {
     NebulaModAPI.MultiplayerSession.Network.SendPacket(new CustomFactoryLoadRequest(planetId));
 };
-
 NebulaModAPI.OnPlanetLoadFinished += CustomFactorDataProcessor.ProcessBytesLater;
 ```

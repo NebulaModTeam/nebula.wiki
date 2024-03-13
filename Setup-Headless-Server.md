@@ -1,6 +1,6 @@
 # Headless Server
 
-Since Nebula 0.8.7, Nebula can be ran in headless mode ([#62](https://github.com/hubastard/nebula/pull/62), [#553](https://github.com/hubastard/nebula/pull/553))  
+Nebula can be run without a GPU device.  
 The following are the steps to run it.  
 
 ## Preparation
@@ -8,7 +8,7 @@ The following are the steps to run it.
 ### Steam
 
 If you purchased the game on Steam, you're required to be logged into Steam in order to run the game on your server.  
-If you only have one Steam account, you can setup [Steam Offline Mode](/https://help.steampowered.com/en/faqs/view/0E18-319B-E34B-B2C8).  
+If you only have one Steam account, you can set up [Steam Offline Mode](/https://help.steampowered.com/en/faqs/view/0E18-319B-E34B-B2C8).  
 
 Create a [steam_appid.txt](https://github.com/starfi5h/nebula/files/8694015/steam_appid.txt) file in the root of the game directory (next to `DSPGame.exe`) with the text `1366540`. Now you can run the game from the exe.  
 
@@ -24,7 +24,8 @@ The config file can be found in Config editor -> find BepInEx\config\nebula.cfg
 
 ### BepInEx Console
 
-By default, the BepInEx package on Thunderstore comes with the console window disabled. This means that when you run Nebula in headless server mode you will have no indication of the status of the server other than the fact that DSPGame.exe will appear in Task Manager. It is recommended to enable the BepInEx console either by accessing the BepInEx config from the Mod Manager's config editor or by opening `BepInEx/config/BepInEx.cfg` and changing `Enabled = false` under the `Logging.Console` section to `Enabled = true`
+By default, the BepInEx package on Thunderstore comes with the console window disabled. This means that when you run Nebula in headless server mode you will have no indication of the status of the server other than the fact that DSPGame.exe will appear in Task Manager. It is recommended to enable the BepInEx console either by accessing the BepInEx config from the Mod Manager's config editor or by opening `BepInEx/config/BepInEx.cfg` and changing `Enabled = false` under the `Logging.Console` section to `Enabled = true`  
+Hitting `Ctrl + C` will save the game to `_lastexit_.dsv` and exit.  
 
 ## Command Line
 
@@ -46,6 +47,8 @@ Where `save1` is the name of the savefile.
 |-------------|---------|
 | `-server`| Start DSP in dedicated headless server mode.  |
 |`-load <savename>`| Specify the save to load. App quits when the save doesn't exist.  |
+|`-load-latest`| Load `_lastexit_.dsv` which is the autosave from the last game existing. |
+|`-newgame <seed> <starCount> <resourceMultiplier>`| Start a new game with 3 parameters. |
 |`-ups <integer value>`| Set UPS to value using `FPSController.SetFixUPS(value)`. Range: 5-240.  |
 
 ## Config Options
@@ -67,6 +70,7 @@ When the server has `RemoteAccessEnabled` set to true, clients can use following
 |`/server list [saveNum]`|`/server list 5`| Show the recent [saveNum] savefiles by time and savename on the server.   |
 |`/server save [saveName]`|`/server save save1`| Save current game as [saveName]. If saveName is not specified, it will save to `_lastexit_`. |
 |`/server load <saveName>`|`/server load save1`| Load game from `saveName`. Current game will be saved to `_lastexit_` before restart. |
+|`/server info`|`/server info`| Show `/info` command response on the server.   |
 
 ## Demo
 

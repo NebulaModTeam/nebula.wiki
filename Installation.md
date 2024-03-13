@@ -14,14 +14,8 @@ See [DSP-Wiki](https://dsp-wiki.com/Modding:Getting_Started#Using_the_Mod_Manage
    - Run the game once to activate BepInEx (new subfolders should appears in the BepInEx folder)
 2. Download the latest version of [Nebula](https://github.com/hubastard/nebula/releases/latest) that you want to use. For example: `Nebula_vX.X.X.X.zip`
 3. Unzip the contents of the zip into the `Dyson Sphere Program/BepInEx/plugins` folder
-4. Install the needed dependencies for Nebula. The latest required dependencies can be found on [the thunderstore page](https://dsp.thunderstore.io/package/nebula/NebulaMultiplayerMod/) under "This mod requires the following mods to function". Currently the important dependencies are:
-
-   - [CommonAPI](https://dsp.thunderstore.io/package/CommonAPI/CommonAPI/)
-   - [LDBTool](https://dsp.thunderstore.io/package/xiaoye97/LDBTool/)
-   - [DSPModSave](https://dsp.thunderstore.io/package/CommonAPI/DSPModSave/)
-
-5. Run the game
-6. If you see a `Multiplayer` button in the main menu it means that the mod installation worked! Have fun!
+4. Run the game
+5. If you see a `Multiplayer` button in the main menu it means that the mod installation worked! Have fun!
 
 ### Side Notes
 

@@ -30,6 +30,13 @@
 2. Start the game using `Steam`
 3. From the game main menu, you should now see a `Multiplayer` button
 
+## Debug Build Difference
+Compared to the Release build, the Debug build configuration will have the following difference:
+- [Show Log.Debug(string message)](https://github.com/NebulaModTeam/nebula/blob/master/NebulaModel/Logger/Log.cs#L24-L34) and some extra logs
+- [SimulateLatency](https://github.com/NebulaModTeam/nebula/blob/master/NebulaNetwork/Server.cs#L192) and show [packet sent](https://github.com/NebulaModTeam/nebula/blob/master/NebulaModel/Networking/Serialization/NebulaNetPacketProcessor.cs#L45-L50) and [packet received](https://github.com/NebulaModTeam/nebula/blob/master/NebulaModel/Networking/Serialization/LiteNetLib/NetPacketProcessor.cs#L58-L70)
+- [MonoMod Dump](https://github.com/NebulaModTeam/nebula/blob/master/NebulaPatcher/NebulaPlugin.cs#L302-L313) that dump all of the patched libs in `mmdump` folder in the game folder
+- [Some cheat functions](https://github.com/NebulaModTeam/nebula/blob/master/NebulaPatcher/Patches/Dynamic/Debugging.cs) for convenient
+
 ## How to run 2 game instances on the same computer
 
 There are two options for running multiple instances:

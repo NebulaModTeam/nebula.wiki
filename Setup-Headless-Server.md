@@ -1,6 +1,6 @@
 # Headless Server
 
-Nebula can be run without a GPU device.  
+Nebula can run on a server without a GPU device.  
 The following are the steps to run it.  
 
 ## Preparation
@@ -71,6 +71,12 @@ When the server has `RemoteAccessEnabled` set to true, clients can use following
 |`/server save [saveName]`|`/server save save1`| Save current game as [saveName]. If saveName is not specified, it will save to `_lastexit_`. |
 |`/server load <saveName>`|`/server load save1`| Load game from `saveName`. Current game will be saved to `_lastexit_` before restart. |
 |`/server info`|`/server info`| Show `/info` command response on the server.   |
+
+## Save Files Transfer
+
+- Nebula stores the players data in a separate file `[SaveName].server` beside the save. When transferring save, make sure it is transferred too.
+- Make sure `player.key` file is not the same in original owner and the server. The default path of the file is in the upper layer of the save folder (`%userprofile%\Documents\Dyson Sphere Program\player.key`). Delete the file can generate a new one and join as a new player.
+- There is chat command `/playerdata` to list, delete or load player data. So you can load the data from the last login session back if you host a save that was transferred from other players.
 
 ## Demo
 

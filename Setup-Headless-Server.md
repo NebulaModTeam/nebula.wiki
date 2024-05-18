@@ -8,7 +8,7 @@ The following are the steps to run it.
 ### Steam
 
 If you purchased the game on Steam, you're required to be logged into Steam in order to run the game on your server.  
-If you only have one Steam account, you can set up [Steam Offline Mode](/https://help.steampowered.com/en/faqs/view/0E18-319B-E34B-B2C8).  
+If you only have one Steam account, you can set up [Steam Offline Mode](https://help.steampowered.com/en/faqs/view/0E18-319B-E34B-B2C8).  
 
 Create a [steam_appid.txt](https://github.com/starfi5h/nebula/files/8694015/steam_appid.txt) file in the root of the game directory (next to `DSPGame.exe`) with the text `1366540`. Now you can run the game from the exe.  
 

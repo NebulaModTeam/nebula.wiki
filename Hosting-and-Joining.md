@@ -13,7 +13,7 @@ The command will show multiple addresses (click to copy). Choose the address giv
 - Ngork: See [Ngrok session](#ngrok-support).
 
 If WAN ports are closed, then the host have to port forwarding or use [tunneling software](https://github.com/anderspitman/awesome-tunneling).  
-Below are different solutions. For networking beginners, it's recommended to use [Radmin](#Radmin) or [Playit.gg](#Playit.gg).  
+Below are different solutions. For networking beginners, it's recommended to use [Radmin](#Radmin) or [Playit.gg](#playitgg).  
 
 ## (A) Port forwarding
 
@@ -97,7 +97,7 @@ _For example, client can now join by 26.81.236.68_
 ### ZeroTier
 <details><summary>Click to expand</summary>  
 
-[How to Create a VPN tunnel with ZeroTier (Windows)](https://support.paperspace.com/hc/en-us/articles/115004997928-How-to-Create-a-VPN-tunnel-with-ZeroTier-Windows-) is a tutorial on paperspace. For the latest version the difference is that in step 5 and 6 you'll need to open the control panel and enter Network ID there.  
+[How to Create a VPN tunnel with ZeroTier (Windows)](https://docs.digitalocean.com/products/paperspace/machines/how-to/create-vpn-tunnels/) is a tutorial on paperspace. For the latest version the difference is that in step 5 and 6 you'll need to open the control panel and enter Network ID there.  
   
 Start ZeroTier app, click Open Control panel  
 ![zeroTier1](https://user-images.githubusercontent.com/50672801/167428217-55004de2-8b82-44cd-a689-8e1395ddf2b9.jpg)  
@@ -125,7 +125,7 @@ Go to Multiplayer -> Join Game, then enter the IP address of Host. If the port i
 ### Join by Discord rich presence
 
 This option requires Host to have either **public IP** or **Ngrok address** for client to connect.  
-You can accept an invitation from the Host, or send the Host a request to join the game. See [discord rich presence](https://discord.com/rich-presence) for more info.
+You can accept an invitation from the Host, or send the Host a request to join the game. See [discord rich presence](https://support.discord.com/hc/en-us/articles/7931156448919-Activity-Status-Recent-Activity) for more info.
 
 **In order to send invites the host must go to Discord's User Settings -> Activity Status and make sure `Display current activity as a status message.` is turned on.**
 

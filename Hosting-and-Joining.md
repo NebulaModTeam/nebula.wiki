@@ -1,62 +1,66 @@
-# Hosting and Joining
+[Ensure DSP is in the firewall whitelist for both host and client](https://support.microsoft.com/en-us/windows/risks-of-allowing-apps-through-windows-defender-firewall-654559af-3f54-3dcf-349f-71ccd90bcc5c)!
 
-[Make sure DSP is in the firewall whitelist](https://support.microsoft.com/en-us/windows/risks-of-allowing-apps-through-windows-defender-firewall-654559af-3f54-3dcf-349f-71ccd90bcc5c)!
+# Hosting
 
-## Joining
+Nebula uses listen server architecture, so the hosting player need to have an accessible IP address for clients to join.  
+Nebula uses WebSocket (TCP) to transfer packets, with a default port of `8469`, which is configurable in the settings.  
+Type `/info` in the in-game chat (open with `Alt + ~` by default) to see the port status reported by [ipify](https://www.ipify.org/).  
+![info](https://github.com/user-attachments/assets/90180b9a-e44e-4d46-8dba-93b40a31b8df)  
+The command will show multiple addresses (click to copy). Choose the address given different situations:  
+- Local IP: If both Host and client are in the same LAN.
+- IPv4 IP: If the port is opened (host is not behind NAT).  
+- IPv6 IP: If the port is opened, and both host and client support IPv6.
+- Ngork: See [Ngrok session](#ngrok-support).
 
-Players join by IP, or by Discord rich presence. 
+If WAN ports are closed, then the host have to port forwarding or use [tunneling software](https://github.com/anderspitman/awesome-tunneling).  
+Below are different solutions. For networking beginners, it's recommended to use [Radmin](#Radmin) or [Playit.gg](#Playit.gg).  
 
-### Join by IP
+## (A) Port forwarding
 
-Go to Multiplayer -> Join Game, then enter the IP address of Host. If the port is not specified, it will use the default port of 8469.  
-
-![join1](https://user-images.githubusercontent.com/50672801/167404644-d2e519f7-c1b8-42d0-a186-3c2485ffbf89.jpg)
-
-### Join by Discord rich presence
-
-This option require Host to have a public IP, or Ngrok address.  
-You can accept an invitation from the Host, or send the Host a request to join the game. See [discord rich presence](https://discord.com/rich-presence) for more info.
-
-**In order to send invites the host must go to Discord's User Settings -> Activity Status and make sure `Display current activity as a status message.` is turned on.**
-
-![send invite to clients](https://user-images.githubusercontent.com/50672801/167411418-8b1ddf8b-2be6-4048-a0f4-a0843085cdb0.jpg)
-![send join request to host](https://user-images.githubusercontent.com/50672801/167413949-c0544d56-d80e-478a-a0cc-9d486c4b29c0.jpg)
-
-## Hosting
-
-The default port is 8469, it is configurable in the settings. Nebula uses WebSocket to transfer packets, so the host needs to have a publicly accessible IP address for TCP:  
-
-- Local IP - If both Host and client are in the same LAN.
-- IPv6 IP  - If both Host and client have IPv6 addresses.
-- IPv4 IP  - If Host is not behind NAT.  
-
-Make sure to allow `DSPGame.exe` to pass through the firewall.  
-Type `/info` in the in-game chat (open with `Alt + ~` by default) to see the port status.  
-If the host is behind a NAT (port status closed), they have to NAT traversal.  
-Below are some methods to do it. If you are new to networking, it's recommended to use [Ngrok](#ngrok-support).    
-
-
-### (A) Port forwarding
-
+This solution is good for lowering latency, but it's hard for beginners.  
 [How to Port Forward – General Guide to Multiple Router Brands](https://www.noip.com/support/knowledgebase/general-port-forwarding-guide/)  
-If the router managing the NAT is accessible, you can do port-forwarding.  Once you forward the port, you can use `/info` (or online port check tool) to check the port status, it should show `Port status: Open`.  
+If the router managing the NAT is accessible, you can do port-forwarding.  Once forwarded, check the port status using `/info` or an online port check tool. It should show `Port status: Open`.  
+If your ISP uses CGNAT, then standard port forwarding won't work for you without you taking out a plan with your ISP to allow it.  
+More and more ISP are using CGNAT these days due to the IPv4 Shortage. If this is the case you have no choice but to use a tunneling solution.  
 
-<details><summary>Click to expand</summary>
+### UPnP/NAT-PMP support
 
-#### UPnP/NAT-PMP support
+<details><summary>Click to expand</summary>  
 
-- `Enable UPnp/Pmp support` - When enable, it will try use [Open.NAT](https://github.com/lontivero/Open.NAT) to forward the port if your NAT devices support UPNP (Universal Plug & Play) and/or PMP (Port Mapping Protocol).  
+`Enable UPnp/Pmp support` - When enabled, it will try to use [Open.NAT](https://github.com/lontivero/Open.NAT) to forward the port if your NAT devices support UPNP (Universal Plug & Play) or PMP (Port Mapping Protocol).  
   
 ![upnp-pmp](https://user-images.githubusercontent.com/50672801/168454976-cf7192fc-639f-4af4-aa7a-bb14240505d4.jpg)
 </details>
 
-### (B) Reverse proxy
+## (B) Reverse proxy
 
 Nebula has built-in [Ngrok](https://ngrok.com/) support ([Video guide](https://www.youtube.com/watch?v=FpbDUSNgHww)). Other options like FRP ([Fast Reverse Proxy](https://github.com/fatedier/frp)) can work too.  
-  
+These solutions only require host to install the tunneling app.  
+
+### Playit.gg
 <details><summary>Click to expand</summary>
 
-#### Ngrok support
+[Video guide](https://www.youtube.com/watch?v=B_TeUYGh3PY). The difference is step 7 (tunnel type and port).  
+1. Create an account on https://playit.gg/  
+2. Download the client at https://playit.gg/download  
+3. Open the client.  
+4. Copy and paste the link in the client into your browser.  
+5. Create a tunnel.  
+6. Agree to not post malware on playit.gg.  
+7. Set the tunnel type to TCP and the local port to `8469`.  
+![playitgg](https://github.com/user-attachments/assets/455303d9-328a-4ee3-b5b7-6d97f47310bf)
+8. Set the IP to `127.0.0.1` if it hasn't already.  
+9. Check the client; it should be connected.  
+![playitgg2](https://github.com/user-attachments/assets/087aaff4-fd06-4daf-8880-64abde979c6e)
+10. Copy the public address and give it to the client.  
+![playitgg3](https://github.com/user-attachments/assets/5d748462-c9e5-49ba-80d6-8ba575834da2)  
+</details>  
+
+### Ngrok support
+<details><summary>Click to expand</summary>
+
+Note: **The new Ngrok account requires credit card info now**. It's not recommend anymore for the new players.  
+For free Ngrok account the address will be reset each time the Host disconnects, and it has limited bandwidth and usage.  
 
 In Settings -> Multiplayer -> Network, there are Ngrok options:  
 
@@ -66,26 +70,32 @@ In Settings -> Multiplayer -> Network, there are Ngrok options:
   
 ![ngrok-2](https://user-images.githubusercontent.com/50672801/168419788-8ed79a11-231f-4e9f-99b8-38014ba54307.jpg)
 
-After the installation is completed, type `/info` in chat and then copy the Ngrok address. The clients can now join by inputting the Ngrok address.  
-![info2](https://user-images.githubusercontent.com/50672801/167519193-8318f694-a51b-46fd-86c3-2a51849612ae.jpg)
-
-Note: For free Ngrok account the address will be reset each time the Host disconnects, and it has limited bandwidth and usage.  
+After installation, type `/info` in chat and copy the Ngrok address. The clients can join by inputting the Ngrok address.  
+![info2](https://user-images.githubusercontent.com/50672801/167519193-8318f694-a51b-46fd-86c3-2a51849612ae.jpg)  
+_For example, client can now join by 0.tcp.jp.ngrok.io:16416_
 </details>
 
-### (C) VPN
+## (C) VPN
 
 There are many VPN services, such as [Radmin](https://www.radmin-vpn.com/), [Zerotier](https://www.zerotier.com/) or [Hamachi](https://www.vpn.net/).  
-If you're using a VPN, port checkers won't be able to determine if the connection is accessible. Use the provided address to connect.  
+When using a VPN, port checkers can't determine if the connection is accessible. So port status in `/info` can be ignored.  
+Instead, use the address provided by the VPN to connect.  
+These solutions require both host and client to install the tunneling app.  
 
+### Radmin
 <details><summary>Click to expand</summary>  
 
-#### Radmin
+1. Install and open the Radmin app  
+2. Go to Network -> Create New Network. Set name and password.  
+3. Let clients join the network. They can then connect using the IP shown in Radmin.
 
-Open the Radmin app and go Network -> Create New Network, and set your name and password.  
-Let Clients join the network, then the Clients can connect to the IP shown in Radmin.  
-![After connection](https://user-images.githubusercontent.com/50672801/167518218-a77213db-a792-4164-b23e-8aaa0066a2f5.jpg)
+![After connection](https://user-images.githubusercontent.com/50672801/167518218-a77213db-a792-4164-b23e-8aaa0066a2f5.jpg)  
+_For example, client can now join by 26.81.236.68_
 
-#### ZeroTier
+</details>
+
+### ZeroTier
+<details><summary>Click to expand</summary>  
 
 [How to Create a VPN tunnel with ZeroTier (Windows)](https://support.paperspace.com/hc/en-us/articles/115004997928-How-to-Create-a-VPN-tunnel-with-ZeroTier-Windows-) is a tutorial on paperspace. For the latest version the difference is that in step 5 and 6 you'll need to open the control panel and enter Network ID there.  
   
@@ -100,9 +110,34 @@ If the network is private, the network owner will need to go to ZeroTier Central
 After joining the network, clients can now join the game by inputting the host's managed IP.  
 </details>
 
-## Reference
+***
+
+# Joining
+
+Players join by IP, or by Discord rich presence. 
+
+### Join by IP
+
+Go to Multiplayer -> Join Game, then enter the IP address of Host. If the port is not specified, it will use the default port of 8469.  
+
+![join1](https://user-images.githubusercontent.com/50672801/167404644-d2e519f7-c1b8-42d0-a186-3c2485ffbf89.jpg)
+
+### Join by Discord rich presence
+
+This option requires Host to have either **public IP** or **Ngrok address** for client to connect.  
+You can accept an invitation from the Host, or send the Host a request to join the game. See [discord rich presence](https://discord.com/rich-presence) for more info.
+
+**In order to send invites the host must go to Discord's User Settings -> Activity Status and make sure `Display current activity as a status message.` is turned on.**
+
+![send invite to clients](https://user-images.githubusercontent.com/50672801/167411418-8b1ddf8b-2be6-4048-a0f4-a0843085cdb0.jpg)
+![send join request to host](https://user-images.githubusercontent.com/50672801/167413949-c0544d56-d80e-478a-a0cc-9d486c4b29c0.jpg)
+
+***
+
+# Reference
 
 [Factorio wiki - Multiplayer](https://wiki.factorio.com/Multiplayer) - Joining a Multiplayer game section  
 [Dyson Sphere Program Nebula multiplayer mod using Ngrok](https://www.youtube.com/watch?v=FpbDUSNgHww)  
+[Enable online multiplayer in Single player world with playit.gg](https://www.youtube.com/watch?v=B_TeUYGh3PY) - 1 minute  
 [戴森球计划FRP联机教程](https://www.bilibili.com/video/BV1gF41147Q6) - 14 minute video for FRP  
 [連線到Minecraft基岩版伺服器：使用ZeroTier建立虛擬區域網路](https://youtu.be/r4k-sk-CXi0) - 3 minute video for ZeroTierOne v1.8.3  

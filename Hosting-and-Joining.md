@@ -10,9 +10,9 @@ The command will show multiple addresses (click to copy). Choose the address giv
 - Local IP: If both Host and client are in the same LAN.
 - IPv4 IP: If the port is opened (host is not behind NAT).  
 - IPv6 IP: If the port is opened, and both host and client support IPv6.
-- Ngork: See [Ngrok session](#ngrok-support).
 
-If WAN ports are closed, then the host have to port forwarding or use [tunneling software](https://github.com/anderspitman/awesome-tunneling).  
+If the status shows Unavailable, you can use different online port checkers to check the port status.  
+If WAN ports are closed, you have to port forwarding or use [tunneling software](https://github.com/anderspitman/awesome-tunneling).  
 Below are different solutions. For networking beginners, it's recommended to use [Radmin](#Radmin) or [Playit.gg](#playitgg).  
 
 ## (A) Port forwarding
@@ -42,24 +42,24 @@ These solutions only require host to install the tunneling app.
 
 [Video guide](https://www.youtube.com/watch?v=B_TeUYGh3PY). The difference is step 7 (tunnel type and port).  
 1. Create an account on https://playit.gg/  
-2. Download the client at https://playit.gg/download  
-3. Open the client.  
-4. Copy and paste the link in the client into your browser.  
+2. Download and install the app at https://playit.gg/download  
+3. Open the app (playit.exe) and keep it running during hosting.  
+4. Copy and paste the link in the app into your browser.  
 5. Create a tunnel.  
 6. Agree to not post malware on playit.gg.  
 7. Set the tunnel type to TCP and the local port to `8469`.  
 ![playitgg](https://github.com/user-attachments/assets/455303d9-328a-4ee3-b5b7-6d97f47310bf)
 8. Set the IP to `127.0.0.1` if it hasn't already.  
-9. Check the client; it should be connected.  
+9. Check the app; it should be connected.  
 ![playitgg2](https://github.com/user-attachments/assets/087aaff4-fd06-4daf-8880-64abde979c6e)
-10. Copy the public address and give it to the client.  
+10. Copy the public address and give it to the players.  
 ![playitgg3](https://github.com/user-attachments/assets/5d748462-c9e5-49ba-80d6-8ba575834da2)  
 </details>  
 
 ### Ngrok support
 <details><summary>Click to expand</summary>
 
-Note: **The new Ngrok account requires credit card info now**. It's not recommend anymore for the new players.  
+Note: **The new Ngrok account requires credit card info now**. It's not recommended anymore for the new players.  
 For free Ngrok account the address will be reset each time the Host disconnects, and it has limited bandwidth and usage.  
 
 In Settings -> Multiplayer -> Network, there are Ngrok options:  

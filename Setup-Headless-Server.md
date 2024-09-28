@@ -27,6 +27,22 @@ The config file can be found in Config editor -> find BepInEx\config\nebula.cfg
 By default, the BepInEx package on Thunderstore comes with the console window disabled. This means that when you run Nebula in headless server mode you will have no indication of the status of the server other than the fact that DSPGame.exe will appear in Task Manager. It is recommended to enable the BepInEx console either by accessing the BepInEx config from the Mod Manager's config editor or by opening `BepInEx/config/BepInEx.cfg` and changing `Enabled = false` under the `Logging.Console` section to `Enabled = true`  
 Hitting `Ctrl + C` will save the game to `_lastexit_.dsv` and exit.  
 
+### Windows Server Core
+
+1. Mount your Windows Installation Media
+2. Enable .NET Framework v4 and v3.5
+
+```
+DISM /Online /Enable-Feature /FeatureName:NetFx4 /All /Source:D:\Sources\sxs /LimitAccess
+DISM /Online /Enable-Feature /FeatureName:NetFx3 /All /Source:D:\Sources\sxs /LimitAccess
+```
+3. Add the App Compatibility layer, this can take a while. 
+
+`Add-WindowsCapability -Online -Name ServerCore.AppCompatibility~~~~0.0.1.0 -Source "D:\sources\sxs\"`
+
+4. Reboot.
+5. DSP in headless should now run correctly and allow connections.
+
 ## Command Line
 
 The dedicated server can be started from the command line with:  

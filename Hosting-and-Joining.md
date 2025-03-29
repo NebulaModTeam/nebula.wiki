@@ -2,6 +2,12 @@
 
 # Hosting
 
+Main Menu -> Multiplayer -> New Game (Host) or Load Game (Host). The other options to load game will lead to single-player mode game.  
+![image](https://github.com/user-attachments/assets/9db0862d-b9c9-4455-95e7-7d3eeddafd49)
+![image](https://github.com/user-attachments/assets/424df575-703e-4a38-acbc-20a020f4f8b0)  
+When you enter multiplayer mode, you should see the Nebula version below game version on the button right corner, and a blue welcome message for the first time hosting/joining. The chat is only available in multiplayer mode. 
+![image](https://github.com/user-attachments/assets/0f942cb6-2053-4ce5-ad57-1f92abfbb1a7)
+
 Nebula uses listen server architecture, so the hosting player need to have an accessible IP address for clients to join.  
 Nebula uses WebSocket (TCP) to transfer packets, with a default port of `8469`, which is configurable in the settings.  
 Type `/info` in the in-game chat (open with `Alt + ~` by default) to see the port status reported by [ipify](https://www.ipify.org/).  
@@ -13,15 +19,15 @@ The command will show multiple addresses (click to copy). Choose the address giv
 
 If the status shows Unavailable, you can use different online port checkers to check the port status.  
 If WAN ports are closed, you have to port forwarding or use [tunneling software](https://github.com/anderspitman/awesome-tunneling).  
-Below are different solutions. For networking beginners, it's recommended to use [Radmin](#Radmin) or [Playit.gg](#playitgg).  
+Below are different solutions. For beginners, it's recommended to use [Radmin](#Radmin) or [Playit.gg](#playitgg).  
 
 ## (A) Port forwarding
 
 This solution is good for lowering latency, but it's hard for beginners.  
 [How to Port Forward – General Guide to Multiple Router Brands](https://www.noip.com/support/knowledgebase/general-port-forwarding-guide/)  
 If the router managing the NAT is accessible, you can do port-forwarding.  Once forwarded, check the port status using `/info` or an online port check tool. It should show `Port status: Open`.  
-If your ISP uses CGNAT, then standard port forwarding won't work for you without you taking out a plan with your ISP to allow it.  
-More and more ISP are using CGNAT these days due to the IPv4 Shortage. If this is the case you have no choice but to use a tunneling solution.  
+If your ISP uses CGNAT, then standard port forwarding won't work for you without you taking out a plan with your ISP to allow it. If this is the case you have no choice but to use other tunneling solutions.  
+[How do I know if my router is behind CGNAT?](https://www.purevpn.com/blog/what-is-cgnat/#How_do_I_know_if_my_router_is_behind_CGNAT)  
 
 ### UPnP/NAT-PMP support
 
@@ -51,16 +57,15 @@ These solutions only require host to install the tunneling app.
 ![playitgg](https://github.com/user-attachments/assets/455303d9-328a-4ee3-b5b7-6d97f47310bf)
 8. Set the IP to `127.0.0.1` if it hasn't already.  
 9. Check the app; it should be connected.  
-![playitgg2](https://github.com/user-attachments/assets/087aaff4-fd06-4daf-8880-64abde979c6e)
-10. Copy the public address and give it to the players.  
-![playitgg3](https://github.com/user-attachments/assets/5d748462-c9e5-49ba-80d6-8ba575834da2)  
+![image](https://github.com/user-attachments/assets/c525358f-baa9-4fb5-8a47-c173bfab8aad)
+10. Copy the selected address and give it to the players. For example, the address is _audio-merger.gl.at.ply.gg:49631_  
 </details>  
 
 ### Ngrok support
 <details><summary>Click to expand</summary>
 
 Note: **The new Ngrok account requires credit card info now**. It's not recommended anymore for the new players.  
-For free Ngrok account the address will be reset each time the Host disconnects, and it has limited bandwidth and usage.  
+For free Ngrok account the address will be reset each time the Host disconnects, and it has limited bandwidth and usage(1GB/month).   
 
 In Settings -> Multiplayer -> Network, there are Ngrok options:  
 
@@ -72,7 +77,7 @@ In Settings -> Multiplayer -> Network, there are Ngrok options:
 
 After installation, type `/info` in chat and copy the Ngrok address. The clients can join by inputting the Ngrok address.  
 ![info2](https://user-images.githubusercontent.com/50672801/167519193-8318f694-a51b-46fd-86c3-2a51849612ae.jpg)  
-_For example, client can now join by 0.tcp.jp.ngrok.io:16416_
+For example, client can now join by _0.tcp.jp.ngrok.io:16416_
 </details>
 
 ## (C) VPN

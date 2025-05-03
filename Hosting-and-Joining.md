@@ -1,10 +1,77 @@
-[Ensure DSP is in the firewall whitelist for both host and client](https://support.microsoft.com/en-us/windows/risks-of-allowing-apps-through-windows-defender-firewall-654559af-3f54-3dcf-349f-71ccd90bcc5c)!
+***
+
+# Joining
+
+## Join by IP address
+
+![join1](https://user-images.githubusercontent.com/50672801/167404644-d2e519f7-c1b8-42d0-a186-3c2485ffbf89.jpg)
+
+1. From the main menu, click on "Multiplayer"
+2. Select "Join Game"
+3. Enter the host's IP address or hostname:
+- For local network: Use the host's local IP (e.g., 192.168.1.x)
+- For internet: Use the host's public IP or VPN address
+- For same computer: Use "127.0.0.1" or "localhost"
+- If the port is not specified, it will use the default port of 8469.  
+4. Enter password if required
+5. Click "Join Game"
+- When first joining the game, it will show the lobby where you can select the starting planet.
+- When there is existing player data in server, you will spawn at the last recorded position.
+
+## Join by Discord rich presence
+
+This option requires Host to have either **public IP** or **Ngrok address** for client to connect.  
+You can accept an invitation from the Host, or send the Host a request to join the game. See [discord rich presence](https://support.discord.com/hc/en-us/articles/7931156448919-Activity-Status-Recent-Activity) for more info.
+
+**In order to send invites the host must go to Discord's User Settings -> Activity Status and make sure `Display current activity as a status message.` is turned on.**
+
+![send invite to clients](https://user-images.githubusercontent.com/50672801/167411418-8b1ddf8b-2be6-4048-a0f4-a0843085cdb0.jpg)
+![send join request to host](https://user-images.githubusercontent.com/50672801/167413949-c0544d56-d80e-478a-a0cc-9d486c4b29c0.jpg) 
 
 # Hosting
 
-Main Menu -> Multiplayer -> New Game (Host) or Load Game (Host). The other options to load game will lead to single-player mode game.  
-![image](https://github.com/user-attachments/assets/9db0862d-b9c9-4455-95e7-7d3eeddafd49)
 ![image](https://github.com/user-attachments/assets/424df575-703e-4a38-acbc-20a020f4f8b0)  
+
+Nebula uses direct IP connection with TCP using port 8469.  
+To get the host address, open chat (`Alt+~`) and type `/info`.  
+For more detail, check Network Connectivity Solutions sections below.  
+
+## Option 1: Host a New Game
+1. From the main menu, click on "Multiplayer"
+2. Select "New Game (Host)"
+3. Configure your galaxy settings as desired
+4. Click "Start" to create and host your new game
+
+## Option 2: Host an Existing Save
+1. From the main menu, click on "Multiplayer"
+2. Select "Load Game (Host)"
+3. Choose your saved game from the list
+4. The game will load and automatically start hosting
+
+## Host Configuration Options
+You can configure your server in the game settings:
+- Go to Settings → Multiplayer → Network
+- Set your preferred port (default: 8469)
+- Enable/disable password protection
+- ... and more
+
+
+***
+
+# Connection Troubleshooting
+If you can't connect (could not reach server):
+
+- Make sure host is in multiplayer mode (Nebula version in top-right, welcome message & chat enable).  
+  If the host click 'Continue' in main menu, it will be the single player mode, NOT multiplayer mode.    
+- [Ensure DSP is in the firewall whitelist for both host and client](https://support.microsoft.com/en-us/windows/risks-of-allowing-apps-through-windows-defender-firewall-654559af-3f54-3dcf-349f-71ccd90bcc5c)
+- Verify the host has properly set up port forwarding or VPN
+
+***
+
+# Network Connectivity Solutions
+
+To host the game, either Main Menu → Multiplayer → New Game (Host) or Load Game (Host). The other options to load game will lead to single-player mode game.  
+
 When you enter multiplayer mode, you should see the Nebula version below game version on the button right corner, and a blue welcome message for the first time hosting/joining. The chat is only available in multiplayer mode. 
 ![image](https://github.com/user-attachments/assets/0f942cb6-2053-4ce5-ad57-1f92abfbb1a7)
 
@@ -114,28 +181,6 @@ If the network is private, the network owner will need to go to ZeroTier Central
 ![zeroTier5a](https://user-images.githubusercontent.com/50672801/167436938-f7167dac-b08a-4dca-b09c-5e52f343a1c7.jpg)  
 After joining the network, clients can now join the game by inputting the host's managed IP.  
 </details>
-
-***
-
-# Joining
-
-Players join by IP, or by Discord rich presence. 
-
-### Join by IP
-
-Go to Multiplayer -> Join Game, then enter the IP address of Host. If the port is not specified, it will use the default port of 8469.  
-
-![join1](https://user-images.githubusercontent.com/50672801/167404644-d2e519f7-c1b8-42d0-a186-3c2485ffbf89.jpg)
-
-### Join by Discord rich presence
-
-This option requires Host to have either **public IP** or **Ngrok address** for client to connect.  
-You can accept an invitation from the Host, or send the Host a request to join the game. See [discord rich presence](https://support.discord.com/hc/en-us/articles/7931156448919-Activity-Status-Recent-Activity) for more info.
-
-**In order to send invites the host must go to Discord's User Settings -> Activity Status and make sure `Display current activity as a status message.` is turned on.**
-
-![send invite to clients](https://user-images.githubusercontent.com/50672801/167411418-8b1ddf8b-2be6-4048-a0f4-a0843085cdb0.jpg)
-![send join request to host](https://user-images.githubusercontent.com/50672801/167413949-c0544d56-d80e-478a-a0cc-9d486c4b29c0.jpg)
 
 ***
 

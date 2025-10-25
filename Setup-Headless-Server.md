@@ -49,24 +49,26 @@ The dedicated server can be started from the command line with:
 `./DSPGAME.exe -batchmode -nographics -server -load save1`  
 Where `save1` is the name of the savefile.  
 
-### [Unity CLI arguments](https://docs.unity3d.com/2019.4/Documentation/Manual/PlayerCommandLineArguments.html)
+### [Unity CLI arguments](https://docs.unity3d.com/2022.3/Documentation/Manual/PlayerCommandLineArguments.html)
 
 | Command     | Details |
 |-------------|---------|
 | `-batchmode`| Run the application in “headless” mode. In this mode, the application doesn’t display anything or accept user input. |
 |`-nographics`| When you use this argument in batch mode, Unity doesn’t initialize a graphics device. |
 |`-logFile <pathname>`| Specify where Unity writes the Editor or Windows/Linux/OSX standalone log file. |
+|`-hidewindow 1` | Followed by a number that's not 0 will cause the game to boot normally, but without popping a window on boot |
 
 ### Nebula CLI arguments  
 
 | Command     | Details |
 |-------------|---------|
-| `-server`| Start DSP in dedicated headless server mode.  |
+| `-nebula-server`| Start DSP in dedicated headless server mode.  |
 |`-load <savename>`| Specify the save to load. App quits when the save doesn't exist.  |
-|`-load-latest`| Load `_lastexit_.dsv` which is the autosave from the last game existing. |
+|`-load-latest`| Find the newest created save in the save folder and load it. |
 |`-newgame <seed> <starCount> <resourceMultiplier>`| Start a new game in peace mode with 3 parameters. |
 |`-newgame-cfg` | Start a new game with the config file `BepInEx\config\nebulaGameDescSettings.cfg` |
-|`-ups <integer value>`| Set UPS to value using `FPSController.SetFixUPS(value)`. Range: 5-240.  |
+|`-newgame-default` | Start a new game using vanilla game default settings. |
+|`-ups <float value>`| Set UPS (logic frame rate) to value using `FPSController.SetFixUPS(value)`. Range: 5-240.  |
 
 ## Config Options
 
@@ -91,9 +93,9 @@ When the server has `RemoteAccessEnabled` set to true, clients can use following
 
 ## Save Files Transfer
 
-- Nebula stores the players data in a separate file `[SaveName].server` beside the save. When transferring save, make sure it is transferred too.
-- Make sure `player.key` file is not the same in original owner and the server. The default path of the file is in the upper layer of the save folder (`%userprofile%\Documents\Dyson Sphere Program\player.key`). Delete the file can generate a new one and join as a new player.
-- There is chat command `/playerdata` to list, delete or load player data. So you can load the data from the last login session back if you host a save that was transferred from other players.
+- Nebula stores the player's data in a separate file `[SaveName].server` beside the save. When transferring save, make sure it is transferred too.
+- Make sure `player.key` file is not the same in the original owner and the server. The default path of the file is in the upper layer of the save folder (`%userprofile%\Documents\Dyson Sphere Program\player.key`). Deleting the file can generate a new one and join as a new player.
+- There is chat command `/playerdata` to list, delete, or load player data. So you can load the data from the last login session back if you host a save that was transferred from other players.
 
 ## Demo
 
@@ -102,25 +104,26 @@ Check [How to run 2 game instances on the same computer](https://github.com/huba
 
 ## nebulaGameDescSettings.cfg
 
+The settings file is at `BepInEx\config\nebulaGameDescSettings.cfg`  
 When the file is absent, it will create a file and use the default values.  
-
+The file content:
 ```
 [Basic]
 
-## Cluster Seed. Negative value: Random or remain the same.
+## Cluster Seed. Negative value: Random
 # Setting type: Int32
 # Default value: -1
 galaxySeed = -1
 
-## Number of Stars. Negative value: Default(64) or remain the same.
+## Number of Stars
 # Setting type: Int32
-# Default value: -1
-starCount = -1
+# Default value: 64
+starCount = 64
 
-## Resource Multiplier. Infinte = 100. Negative value: Default(1.0f) or remain the same.
+## Resource Multiplier. Infinite = 100
 # Setting type: Single
-# Default value: -1
-resourceMultiplier = -1
+# Default value: 1
+resourceMultiplier = 1
 
 [Combat]
 

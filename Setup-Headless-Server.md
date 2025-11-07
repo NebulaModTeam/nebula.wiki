@@ -15,7 +15,7 @@ Create a [steam_appid.txt](https://github.com/starfi5h/nebula/files/8694015/stea
 ### Mod Manager
 
 If you're using the mod manager, you can go to Settings -> Debugging -> Set launch parameters to set the following command line.  
-For example, `-batchmode -nographics -server -load save1`  
+For example, `-batchmode -nographics -nebula-server -load save1`  
 The config file can be found in Config editor -> find BepInEx\config\nebula.cfg
 
 **If you are using the mod manager and you wish to load the server from the command line, go to Settings -> Set launch parameters and copy the arguments from the Modded: section and include them in the arguments below.**
@@ -46,7 +46,7 @@ DISM /Online /Enable-Feature /FeatureName:NetFx3 /All /Source:D:\Sources\sxs /Li
 ## Command Line
 
 The dedicated server can be started from the command line with:  
-`./DSPGAME.exe -batchmode -nographics -server -load save1`  
+`./DSPGAME.exe -batchmode -nographics -nebula-server -load save1`  
 Where `save1` is the name of the savefile.  
 
 ### [Unity CLI arguments](https://docs.unity3d.com/2022.3/Documentation/Manual/PlayerCommandLineArguments.html)

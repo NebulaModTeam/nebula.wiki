@@ -86,7 +86,7 @@ The command will show multiple addresses (click to copy). Choose the address giv
 
 If the status shows Unavailable, you can use different online port checkers to check the port status.  
 If WAN ports are closed, you have to port forwarding or use [tunneling software](https://github.com/anderspitman/awesome-tunneling).  
-Below are different solutions. For beginners, it's recommended to use [Radmin](#Radmin) or [Playit.gg](#playitgg).  
+Below are different solutions. For beginners, it's recommended to use [Radmin](#Radmin) or Hamachi.  
 
 ## (A) Port forwarding
 
@@ -109,24 +109,6 @@ If your ISP uses CGNAT, then standard port forwarding won't work for you without
 
 Nebula has built-in [Ngrok](https://ngrok.com/) support ([Video guide](https://www.youtube.com/watch?v=FpbDUSNgHww)). Other options like FRP ([Fast Reverse Proxy](https://github.com/fatedier/frp)) can work too.  
 These solutions only require host to install the tunneling app.  
-
-### Playit.gg
-<details><summary>Click to expand</summary>
-
-[Video guide](https://www.youtube.com/watch?v=B_TeUYGh3PY). The difference is step 7 (tunnel type and port).  
-1. Create an account on https://playit.gg/  
-2. Download and install the app at https://playit.gg/download  
-3. Open the app (playit.exe) and keep it running during hosting.  
-4. Copy and paste the link in the app into your browser.  
-5. Create a tunnel.  
-6. Agree to not post malware on playit.gg.  
-7. Set the tunnel type to TCP and the local port to `8469`.  
-![playitgg](https://github.com/user-attachments/assets/455303d9-328a-4ee3-b5b7-6d97f47310bf)
-8. Set the IP to `127.0.0.1` if it hasn't already.  
-9. Check the app; it should be connected.  
-![image](https://github.com/user-attachments/assets/c525358f-baa9-4fb5-8a47-c173bfab8aad)
-10. Copy the selected address and give it to the players. For example, the address is _audio-merger.gl.at.ply.gg:49631_  
-</details>  
 
 ### Ngrok support
 <details><summary>Click to expand</summary>
@@ -188,6 +170,5 @@ After joining the network, clients can now join the game by inputting the host's
 
 [Factorio wiki - Multiplayer](https://wiki.factorio.com/Multiplayer) - Joining a Multiplayer game section  
 [Dyson Sphere Program Nebula multiplayer mod using Ngrok](https://www.youtube.com/watch?v=FpbDUSNgHww)  
-[Enable online multiplayer in Single player world with playit.gg](https://www.youtube.com/watch?v=B_TeUYGh3PY) - 1 minute  
 [戴森球计划FRP联机教程](https://www.bilibili.com/video/BV1gF41147Q6) - 14 minute video for FRP  
 [連線到Minecraft基岩版伺服器：使用ZeroTier建立虛擬區域網路](https://youtu.be/r4k-sk-CXi0) - 3 minute video for ZeroTierOne v1.8.3  
